@@ -36,6 +36,7 @@ class SwitchDimmer extends Component {
       level: Math.round(value * scale)
     };
     this.mqtt.publish(message);
+    this.mqtt.publish({'command': 'getdeviceinfo', 'idx': this.props.idx });
   }
 
   sendOff = () => {
@@ -45,6 +46,7 @@ class SwitchDimmer extends Component {
       switchcmd: 'Off'
     };
     this.mqtt.publish(message);
+    this.mqtt.publish({'command': 'getdeviceinfo', 'idx': this.props.idx });
   }
 
   toggle = () => {
@@ -57,6 +59,7 @@ class SwitchDimmer extends Component {
       idx: this.props.idx
     }
     this.mqtt.publish(message);
+    this.mqtt.publish({'command': 'getdeviceinfo', 'idx': this.props.idx });
   }
 
   render() {

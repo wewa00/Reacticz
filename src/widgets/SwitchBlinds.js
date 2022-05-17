@@ -73,6 +73,7 @@ class SwitchBlinds extends Component {
       this.json.get(message);
     } else {
       this.mqtt.publish(message);
+      this.mqtt.publish({'command': 'getdeviceinfo', 'idx': this.props.idx });
     }
   }
 

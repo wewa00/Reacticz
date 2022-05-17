@@ -22,6 +22,7 @@ class SwitchSelector extends Component {
       level: event.target.value
     };
     this.mqtt.publish(message);
+    this.mqtt.publish({'command': 'getdeviceinfo', 'idx': this.props.idx });
   }
 
   render() {
