@@ -28,10 +28,13 @@ const axiosMock = new MockAdapter(axios);
 // Mock any GET request to /users
 // arguments for reply are (status, data, headers)
 axiosMock.onGet().reply(function(config) {
+  if (config.url && config.url.indexOf('http://ac.me:42/json.htm?type=command&param=getdevices&rid=') === 0) {
+    return [200, {status: 'OK', result: []}];
+  }
   switch (config.url) {
-    case 'http://ac.me:42/json.htm?type=devices&filter=all&used=true&order=Name':
-    case 'http://ac.me:42/json.htm?type=scenes':
-    case 'http://ac.me:42/json.htm?type=plans&order=name&used=true':
+    case 'http://ac.me:42/json.htm?type=command&param=getdevices&filter=all&order=Name':
+    case 'http://ac.me:42/json.htm?type=command&param=getscenes':
+    case 'http://ac.me:42/json.htm?type=command&param=getplans&order=name&used=true':
       return [200, {result:[]}];
     default:
       return [404];

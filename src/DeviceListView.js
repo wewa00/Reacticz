@@ -51,9 +51,8 @@ class DeviceListView extends Component {
 
   componentDidMount() {
     this.json.getAllDevices(this.addDevices);
-    // We need to poll scenes separately because for some reason, when calling 
-    // JSON API for type=devices without specifying the used=true param (as 
-    // getAllDevices above does), scenes are omitted.
+    // We need to poll scenes separately because `getdevices` does not include
+    // scenes/groups.
     this.json.getAllScenes(this.addDevices);
   }
 

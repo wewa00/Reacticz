@@ -40,13 +40,26 @@ class ThermostatWidget extends Component {
   emitSetpointUpdate() {
     const message = {
       type: 'command',
+      param: 'setsetpoint',
+      idx: this.props.idx,
+      setpoint: this.state.targetValue
+    };
+    this.json.get(message, (data) => {
+      if (data && data.status === 'OK') {
+        this.setState({settingValue: false});
+        return;
+      }
+      // Backward compatibility for older Domoticz versions.
+      const legacyMessage = {
+      type: 'command',
       param: 'udevice',
       idx: this.props.idx,
       nvalue: 0,
       svalue: this.state.targetValue
-    };
-    this.json.get(message, () => {
-      this.setState({settingValue: false})
+      };
+      this.json.get(legacyMessage, () => {
+        this.setState({settingValue: false});
+      });
     });
   }
 

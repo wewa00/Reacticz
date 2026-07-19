@@ -378,7 +378,10 @@ class App extends Component {
       // Not a device type.
       return;
     }
-    this.json.get({type: 'devices', rid: explodedId[1] }, (data) =>{
+    this.json.get({type: 'command', param: 'getdevices', rid: explodedId[1] }, (data) =>{
+      if (data.status !== 'OK' || !data.result || !data.result.length) {
+        return;
+      }
       const deviceSpecs = Object.assign({}, this.state.deviceSpecs);
       deviceSpecs[id] = data.result[0];
       this.setState({deviceSpecs: deviceSpecs});

@@ -28,6 +28,10 @@ import '../App.css';
 
 class DeviceWidget extends Component {
 
+  getSetpointValue(device) {
+    return device.svalue1 || device.setPoint || device.SetPoint || device.Data;
+  }
+
   componentWillMount() {
     // Request device specs for widgets that need it.
     if (this.props.deviceSpec) {
@@ -57,6 +61,10 @@ class DeviceWidget extends Component {
   render() {
     const device = this.props.device;
     switch (device.switchType) {
+      case 'SetPoint' :
+      case 'Setpoint' :
+        return <ThermostatWidget idx={device.idx} label={device.name}
+            value={this.getSetpointValue(device)} {...this.props} />
       case 'Blinds' :
       case 'Blinds Inverted' :
       case 'Venetian Blinds EU' :
@@ -109,6 +117,10 @@ class DeviceWidget extends Component {
         break;
     }
     switch (device.dtype) {
+      case 'SetPoint' :
+      case 'Setpoint' :
+        return <ThermostatWidget idx={device.idx} label={device.name}
+            value={this.getSetpointValue(device)} {...this.props} />
       case 'General' :
         switch (device.stype) {
           case 'Alert' :

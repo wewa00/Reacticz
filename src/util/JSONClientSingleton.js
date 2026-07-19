@@ -2,8 +2,13 @@ import axios from 'axios';
 
 let singletonInstance = null;
 
-const GET_ALL_DEVICES = {type: 'devices', filter: 'all', order: 'Name'};
-const GET_ALL_SCENES = {type: 'scenes'};
+const GET_ALL_DEVICES = {
+  type: 'command',
+  param: 'getdevices',
+  filter: 'all',
+  order: 'Name'
+};
+const GET_ALL_SCENES = {type: 'command', param: 'getscenes'};
 
 class JSONClientSingleton {
 
@@ -28,7 +33,7 @@ class JSONClientSingleton {
   }
 
   setServerUrl(url, opt_login, opt_password) {
-    this.serverUrl = url;
+    this.serverUrl = (url || '').replace(/\/+$/, '');
     this.axiosConfig = {};
     if (opt_login && opt_password) {
       this.axiosConfig.auth = {
@@ -37,9 +42,20 @@ class JSONClientSingleton {
       };
     }
 
-    // Check if connection is ok with parameters
-    axios.head(this.serverUrl+ '/json.htm', this.axiosConfig).then(response => {
-      this.setConnected_(true);
+    if (!this.serverUrl) {
+      this.setConnected_(false);
+      return;
+    }
+
+    // Check Domoticz availability with a command endpoint that is used by
+    // current versions and proxies.
+    const healthCheck = {type: 'command', param: 'getversion'};
+    axios.get(
+      this.serverUrl + '/json.htm?' + this.objectToQuery(healthCheck),
+      this.axiosConfig
+    ).then(response => {
+      this.setConnected_(
+        !!response && !!response.data && response.data.status === 'OK');
     }).catch(error => {
       this.setConnected_(false);
     });

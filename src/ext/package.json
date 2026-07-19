@@ -1,1 +1,5 @@
-../../package.json
+{
+    "name": "reacticz-ext",
+    "private": true,
+    "description": "Placeholder package metadata for src/ext assets"
+}

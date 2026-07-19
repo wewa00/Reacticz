@@ -15,7 +15,8 @@ class RoomplanSelector extends Component {
 
   componentDidMount() {
     this.json.get({
-      type: 'plans',
+      type: 'command',
+      param: 'getplans',
       order: 'name',
       used: 'true'
     }, (data) => {
@@ -84,6 +85,10 @@ class RoomplanSelector extends Component {
       idx: event.target.value
     };
     this.json.get(message, (data) => {
+      if (data.status !== 'OK') {
+        alert('Unable to get room plan devices.');
+        return;
+      }
       const whitelist = [];
       if (data.result) {
         for (let i = 0 ; i < data.result.length; i++) {
