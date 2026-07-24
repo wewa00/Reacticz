@@ -46,6 +46,9 @@ class DeviceWidget extends Component {
           this.props.requestDeviceSpec();
         }
         break;
+      case 'Blinds Percentage' :
+        this.props.requestDeviceSpec();
+        break;
       default :
         break;
     }
@@ -71,6 +74,10 @@ class DeviceWidget extends Component {
       case 'Venetian Blinds US' :
         return <SwitchBlinds idx={device.idx} label={device.name}
             value={device.nvalue} type={device.switchType} {...this.props} />;
+      case 'Blinds Percentage' :
+        return <SwitchDimmer idx={device.idx} label={device.name}
+            device={device}
+            value={device.nvalue === 0 ? 0 : device.svalue1} {...this.props} />;
       case 'Contact' :
       case 'Door Contact' :
         return <ContactWidget label={device.name} value={device.nvalue}
